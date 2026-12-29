@@ -1,36 +1,51 @@
-# Simple-Rename-Bot 
+# Label
 
-📝 Simple & High Speed Telegram File Rename Bot For only personal use 
+Simple personal-use Telegram file rename bot built with Pyrogram, based on [MrMKN/Simple-Rename-Bot](https://github.com/MrMKN/Simple-Rename-Bot) (MIT License).
 
+> **Branch layout**
+> - `main` — Exact unmodified copy of `MrMKN/Simple-Rename-Bot`
+> - `fix/bugs-and-errors` — Bug audit ([`BUGS.md`](BUGS.md)) and fixes for crashes, leaks, security issues, and deployment quirks
 
-## How To Deploy
+## Environment Variables
 
-<a href="https://youtu.be/oc847WvOUaI"><img src="https://img.shields.io/badge/Watch%20Tutorial%20On%20YouTube-red.svg?logo=Youtube"></a>                     
+| Variable | Required | Description |
+| :--- | :--- | :--- |
+| `API_ID` | Yes | Numeric API ID from https://my.telegram.org |
+| `API_HASH` | Yes | API hash from https://my.telegram.org |
+| `BOT_TOKEN` | Yes | Bot token from [@BotFather](https://t.me/BotFather) |
+| `ADMIN` | Yes | Numeric Telegram user ID allowed to use the bot |
+| `CAPTION` | No | Custom caption template supporting `{file_name}` and `{file_size}` |
 
-## Deployment Support
+## BotFather Commands
 
+```text
+start - Start the bot
+rename - Reply to a file to rename it
+view - View current custom thumbnail
+del - Delete your custom thumbnail
+```
 
-## Deploy to Koyeb
+Sending a photo directly saves it as your permanent custom thumbnail (until the server filesystem resets).
 
-⚠️ personal use & 1 process at a time 
+## Deployment
 
-[![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/MrMKN/Simple-Rename-Bot&env[BOT_TOKEN]&env[API_ID]&env[API_HASH]&env[ADMIN]&env[CAPTION]&env[THUMBNAIL]&run_command=python%20bot.py&branch=main&name=renamer)              
+### Koyeb
+
+Personal use, 1 worker process at a time:
+
+[![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/SampleTrack/Label&env[BOT_TOKEN]&env[API_ID]&env[API_HASH]&env[ADMIN]&env[CAPTION]&run_command=python%20bot.py&branch=fix/bugs-and-errors&name=label)
 
 ### Heroku
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/MrMKN/Simple-Rename-Bot)
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/SampleTrack/Label)
 
-## BotFather Command
+### Docker
+
+```bash
+docker build -t label-bot .
+docker run --rm -e API_ID=... -e API_HASH=... -e BOT_TOKEN=... -e ADMIN=... label-bot
 ```
-start - get start the bot
-rename - replay with file to rename
-del - to delete your thumbnail 
-view - view current thumbnail 
-```
 
+## Credits
 
-## Support
-
-● [BOT UPDATES](https://t.me/mkn_bots_updates)
-
-● [SUPPORT GROUP](https://t.me/mkn_botz_discussion_group)
+Original project by [MrMKN](https://github.com/MrMKN/Simple-Rename-Bot). See [`LICENSE`](LICENSE) for MIT license terms.

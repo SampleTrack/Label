@@ -1,30 +1,36 @@
 {
-  "name": "Simple-Rename-Bot",
-  "description": "Simple & High Speed Telegram File Rename Bot For only personal use",                  
-  "keywords": ["telegram", "Rename-bot", "pyrogram"],
+  "name": "Label",
+  "description": "Simple & High Speed Telegram File Rename Bot for personal use (based on MrMKN/Simple-Rename-Bot)",
+  "keywords": ["telegram", "rename-bot", "pyrogram"],
   "logo": "https://graph.org/file/b7e8484f6395a180b6380.jpg",
-  "repository": "https://github.com/MrMKN/Simple-Rename-Bot",
+  "repository": "https://github.com/SampleTrack/Label",
   "env": {
-    "API_ID": {"description": "Get this value from https://my.telegram.org", "required": true},
-    "API_HASH": {"description": "Get this value from https://my.telegram.org", "required": true},                              
-    "BOT_TOKEN": {"description": "Your bot token. Get this value from https://t.me/BotFather", "required": true},
-    "ADMIN": {"description": "your telegram id. because this bot repo is admin only", "required": true},
-    "CAPTION": {"description": "your permanent caption. Keyword's 👉 {file_name} = file name add in caption {file_size} = file size add in caption", "value": "{file_name}\n\n💽 Size = {file_size}\n\n📯Join My Channel : @mkn_bots_updates", "required": false}                         
-  }, 
-  "addons": [ ],
-  "buildpacks": [{"url": "heroku/python"}]
+    "API_ID": {
+      "description": "Get this value from https://my.telegram.org",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "Get this value from https://my.telegram.org",
+      "required": true
+    },
+    "BOT_TOKEN": {
+      "description": "Your bot token. Get this value from https://t.me/BotFather",
+      "required": true
+    },
+    "ADMIN": {
+      "description": "Your Telegram numeric user ID (this bot is admin-only)",
+      "required": true
+    },
+    "CAPTION": {
+      "description": "Optional caption template. Placeholders: {file_name}, {file_size}",
+      "value": "{file_name}\n\n💽 Size = {file_size}",
+      "required": false
+    }
+  },
+  "addons": [],
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ]
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
