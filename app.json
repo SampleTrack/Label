@@ -1,7 +1,7 @@
 {
   "name": "Label",
-  "description": "Simple & High Speed Telegram File Rename Bot for personal use (based on MrMKN/Simple-Rename-Bot)",
-  "keywords": ["telegram", "rename-bot", "pyrogram"],
+  "description": "Personal-use Telegram movie/series auto-search & rename bot with TMDB 16:9 HD posters and channel delivery",
+  "keywords": ["telegram", "rename-bot", "pyrogram", "tmdb"],
   "logo": "https://graph.org/file/b7e8484f6395a180b6380.jpg",
   "repository": "https://github.com/SampleTrack/Label",
   "env": {
@@ -21,8 +21,25 @@
       "description": "Your Telegram numeric user ID (this bot is admin-only)",
       "required": true
     },
+    "TMDB_API_KEY": {
+      "description": "Optional TMDB v3 API key or v4 Bearer token for movie/series search & 16:9 HD posters",
+      "required": false
+    },
+    "CHANNEL_ID": {
+      "description": "Optional target Telegram channel ID (e.g. -1001234567890). Bot must be admin in the channel.",
+      "required": false
+    },
+    "MONGO_URI": {
+      "description": "Optional MongoDB URI for persistent /settings storage (falls back to local settings.json if unset)",
+      "required": false
+    },
+    "MONGO_DB": {
+      "description": "Optional MongoDB database name (default: label_bot)",
+      "value": "label_bot",
+      "required": false
+    },
     "CAPTION": {
-      "description": "Optional caption template. Placeholders: {file_name}, {file_size}",
+      "description": "Optional caption template. Placeholders: {file_name}, {file_size}, {title}, {year}, {quality}, {source}, etc.",
       "value": "{file_name}\n\n💽 Size = {file_size}",
       "required": false
     }

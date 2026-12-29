@@ -4,6 +4,7 @@ import shutil
 from pyrogram import Client
 
 from config import API_HASH, API_ID, BOT_TOKEN, BOT_VERSION, DOWNLOAD_LOCATION, TEMP_DIR
+from main.settings import settings_store
 
 
 class Bot(Client):
@@ -25,9 +26,10 @@ class Bot(Client):
         # Clear leftover temporary downloads from any previous crash without touching thumbnail.jpg.
         shutil.rmtree(TEMP_DIR, ignore_errors=True)
         os.makedirs(TEMP_DIR, exist_ok=True)
+        backend = await settings_store.initialize()
         await super().start()
         me = await self.get_me()
-        print(f"{me.first_name} | @{me.username} v{BOT_VERSION} STARTED...")
+        print(f"{me.first_name} | @{me.username} v{BOT_VERSION} ({backend}) STARTED...")
 
     async def stop(self, *args, **kwargs):
         await super().stop(*args, **kwargs)

@@ -10,9 +10,10 @@ def _start_markup() -> InlineKeyboardMarkup:
         [
             [InlineKeyboardButton("🤖 Bot Updates", url="https://t.me/mkn_bots_updates")],
             [
+                InlineKeyboardButton("⚙️ Settings", callback_data="st_open"),
                 InlineKeyboardButton("ℹ️ Help", callback_data="help"),
-                InlineKeyboardButton("📡 About", callback_data="about"),
             ],
+            [InlineKeyboardButton("📡 About", callback_data="about")],
         ]
     )
 
@@ -73,16 +74,25 @@ async def start_cb(bot, query):
 async def help_cb(bot, query):
     await query.answer()
     txt = (
-        "Just send a file and run `/rename <new name>` by replying to your file.\n\n"
-        "Send a photo to set a permanent thumbnail automatically.\n"
-        "/view — see your current thumbnail\n"
-        "/del or /del_thumb — delete your thumbnail"
+        "**Smart Rename (Auto-Search + 16:9 HD Poster)**\n"
+        "Just send/forward a movie or series file to the bot.\n"
+        "The bot reads metadata/filename, searches TMDB, shows 16:9 HD poster(s) "
+        "to pick the right title, renames using your template, and sends it as "
+        "Video/Document directly to your channel or with a manual Send button.\n\n"
+        "**Commands**\n"
+        "/settings — Video/Docs/Ask, Direct/Manual channel, Channel ID, templates & thumb\n"
+        "/smart — reply to a file to trigger TMDB search manually\n"
+        "/rename `<new name>` — reply to a file for quick manual rename\n"
+        "/view — see your current custom thumbnail\n"
+        "/del or /del_thumb — delete your custom thumbnail\n\n"
+        "Send a photo directly to save a permanent custom thumbnail."
     )
     button = [
         [
-            InlineKeyboardButton("🚫 Close", callback_data="del"),
+            InlineKeyboardButton("⚙️ Settings", callback_data="st_open"),
             InlineKeyboardButton("⬅️ Back", callback_data="start"),
-        ]
+        ],
+        [InlineKeyboardButton("🚫 Close", callback_data="del")],
     ]
     await query.message.edit(
         text=txt,
