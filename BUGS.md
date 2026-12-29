@@ -1,6 +1,6 @@
 # Bug & Error Audit — `MrMKN/Simple-Rename-Bot` (`main`)
 
-Audit of the unmodified upstream copy on `main` (commit `e8b5b0e`) and fixes applied on branch `fix/bugs-and-errors`.
+Audit of the unmodified upstream copy on `main` (commit `e8b5b0e`) and fixes applied on branch `web` (`v1.0.0`).
 
 ## Summary
 

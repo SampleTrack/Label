@@ -4,7 +4,7 @@ Simple personal-use Telegram file rename bot built with Pyrogram, based on [MrMK
 
 > **Branch layout**
 > - `main` — Exact unmodified copy of `MrMKN/Simple-Rename-Bot`
-> - `fix/bugs-and-errors` — Bug audit ([`BUGS.md`](BUGS.md)) and fixes for crashes, leaks, security issues, and deployment quirks
+> - `web` (`v1.0.0`) — Bug audit ([`BUGS.md`](BUGS.md)) and fixes for crashes, leaks, security issues, and deployment quirks
 
 ## Environment Variables
 
@@ -33,7 +33,7 @@ Sending a photo directly saves it as your permanent custom thumbnail (until the 
 
 Personal use, 1 worker process at a time:
 
-[![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/SampleTrack/Label&env[BOT_TOKEN]&env[API_ID]&env[API_HASH]&env[ADMIN]&env[CAPTION]&run_command=python%20bot.py&branch=fix/bugs-and-errors&name=label)
+[![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/SampleTrack/Label&env[BOT_TOKEN]&env[API_ID]&env[API_HASH]&env[ADMIN]&env[CAPTION]&run_command=python%20bot.py&branch=web&name=label)
 
 ### Heroku
 

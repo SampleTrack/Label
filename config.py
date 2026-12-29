@@ -25,6 +25,8 @@ BOT_TOKEN = _get_required_str("BOT_TOKEN")
 ADMIN = _get_required_int("ADMIN")
 CAPTION = environ.get("CAPTION", "")
 
+BOT_VERSION = "1.0.0"
+
 # Persistent directory for custom thumbnail; per-request downloads live under TEMP_DIR.
 DOWNLOAD_LOCATION = "./DOWNLOADS"
 THUMBNAIL_PATH = os.path.join(DOWNLOAD_LOCATION, "thumbnail.jpg")

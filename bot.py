@@ -3,7 +3,7 @@ import shutil
 
 from pyrogram import Client
 
-from config import API_HASH, API_ID, BOT_TOKEN, DOWNLOAD_LOCATION, TEMP_DIR
+from config import API_HASH, API_ID, BOT_TOKEN, BOT_VERSION, DOWNLOAD_LOCATION, TEMP_DIR
 
 
 class Bot(Client):
@@ -27,7 +27,7 @@ class Bot(Client):
         os.makedirs(TEMP_DIR, exist_ok=True)
         await super().start()
         me = await self.get_me()
-        print(f"{me.first_name} | @{me.username} STARTED...")
+        print(f"{me.first_name} | @{me.username} v{BOT_VERSION} STARTED...")
 
     async def stop(self, *args, **kwargs):
         await super().stop(*args, **kwargs)

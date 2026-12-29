@@ -1,7 +1,7 @@
 from pyrogram import Client, enums, filters
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-from config import ADMIN
+from config import ADMIN, BOT_VERSION
 from main.utils import request_cancel
 
 
@@ -102,6 +102,7 @@ async def about_cb(bot, query):
     source = '<a href="https://github.com/MrMKN/Simple-Rename-Bot">Click Here</a>'
     txt = (
         f"<b>Bot Name: {me.mention}\n"
+        f"Version: <code>v{BOT_VERSION}</code>\n"
         'Developer: <a href="https://github.com/MrMKN">MrMKN</a>\n'
         'Bot Updates: <a href="https://t.me/mkn_bots_updates">Mᴋɴ Bᴏᴛᴢ™</a>\n'
         f"My Masters: {masters}\n"
